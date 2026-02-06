@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -7,31 +7,31 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const featuredProjects = [
-    {
-        id: 1,
-        title: "Lumina Financial",
-        category: "Web Development",
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop",
-    },
-    {
-        id: 2,
-        title: "Aura Botanicals",
-        category: "Branding",
-        image: "https://images.unsplash.com/photo-1627483252113-f3525ee1f422?q=80&w=2070&auto=format&fit=crop",
-    },
-    {
-        id: 3,
-        title: "Vortex Gaming",
-        category: "UI/UX",
-        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop",
-    }
-];
-
 const FeaturedWork = () => {
     const containerRef = useRef(null);
+    const [featuredProjects, setFeaturedProjects] = useState([]);
+
+    useEffect(() => {
+        const fetchProjects = async () => {
+            try {
+                const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+                const response = await fetch(`${API_BASE_URL}/api/projects`);
+                const data = await response.json();
+
+                // Get the first 3 items safely
+                const featured = Array.isArray(data) ? data.slice(0, 3) : [];
+                setFeaturedProjects(featured);
+            } catch (error) {
+                console.error("Error fetching featured projects: ", error);
+            }
+        };
+
+        fetchProjects();
+    }, []);
 
     useGSAP(() => {
+        if (featuredProjects.length === 0) return;
+
         gsap.from(".featured-header", {
             y: 30,
             opacity: 0,
@@ -53,7 +53,9 @@ const FeaturedWork = () => {
             }
         });
 
-    }, { scope: containerRef });
+    }, { scope: containerRef, dependencies: [featuredProjects] });
+
+    if (featuredProjects.length === 0) return null; // Or return a loading state/placeholder
 
     return (
         <section ref={containerRef} className="featured-section py-32 container mx-auto px-6">

@@ -1,62 +1,38 @@
-import React, { useState, useRef, useLayoutEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Loader2 } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const projects = [
-    {
-        id: 1,
-        title: "Lumina Financial",
-        category: "Web Development",
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop",
-        tags: ["Fintech", "Next.js", "Dashboard"]
-    },
-    {
-        id: 2,
-        title: "Aura Botanicals",
-        category: "Branding",
-        image: "https://images.unsplash.com/photo-1627483252113-f3525ee1f422?q=80&w=2070&auto=format&fit=crop",
-        tags: ["Identity", "Packaging", "Eco"]
-    },
-    {
-        id: 3,
-        title: "Vortex Gaming",
-        category: "UI/UX",
-        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop",
-        tags: ["Esports", "App Design", "Interactive"]
-    },
-    {
-        id: 4,
-        title: "Elevate Real Estate",
-        category: "Web Development",
-        image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1973&auto=format&fit=crop",
-        tags: ["Property", "React", "Mapbox"]
-    },
-    {
-        id: 5,
-        title: "Neon Pulse",
-        category: "Marketing",
-        image: "https://images.unsplash.com/photo-1533750516457-a7f992034fec?q=80&w=2106&auto=format&fit=crop",
-        tags: ["Campaign", "Social", "Growth"]
-    },
-    {
-        id: 6,
-        title: "Zenith Architecture",
-        category: "Branding",
-        image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?q=80&w=2070&auto=format&fit=crop",
-        tags: ["Minimalist", "Print", "Strategy"]
-    }
-];
 
 const categories = ["All", "Branding", "Web Development", "UI/UX", "Marketing"];
 
 const Work = () => {
     const containerRef = useRef(null);
     const [filter, setFilter] = useState("All");
-    const [filteredProjects, setFilteredProjects] = useState(projects);
+    const [projects, setProjects] = useState([]);
+    const [filteredProjects, setFilteredProjects] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchProjects = async () => {
+            try {
+                const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+                const response = await fetch(`${API_BASE_URL}/api/projects`);
+                const data = await response.json();
+                const projectsData = Array.isArray(data) ? data : [];
+
+                setProjects(projectsData);
+                setFilteredProjects(projectsData);
+            } catch (error) {
+                console.error("Error fetching projects: ", error);
+            }
+            setLoading(false);
+        };
+
+        fetchProjects();
+    }, []);
 
     const handleFilterChange = (newFilter) => {
         setFilter(newFilter);
@@ -69,7 +45,6 @@ const Work = () => {
         }
 
         // Re-run animation on filter change
-        // We use a small timeout to let React render the new list first
         setTimeout(() => {
             gsap.fromTo(".project-card",
                 { y: 50, opacity: 0 },
@@ -79,6 +54,8 @@ const Work = () => {
     };
 
     useGSAP(() => {
+        if (loading) return;
+
         gsap.from(".work-hero-text", {
             y: 50,
             opacity: 0,
@@ -93,7 +70,15 @@ const Work = () => {
             { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: "power2.out", delay: 0.5 }
         );
 
-    }, { scope: containerRef });
+    }, { scope: containerRef, dependencies: [loading] });
+
+    if (loading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-transparent">
+                <Loader2 className="animate-spin w-10 h-10 text-primary" />
+            </div>
+        );
+    }
 
     return (
         <div ref={containerRef} className="min-h-screen bg-transparent pt-32 pb-20">
@@ -156,7 +141,7 @@ const Work = () => {
                                     <p className="text-muted-foreground">{project.category}</p>
                                 </div>
                                 <div className="flex gap-2">
-                                    {project.tags.map(tag => (
+                                    {project.tags && project.tags.map(tag => (
                                         <span key={tag} className="text-xs px-3 py-1 rounded-full border border-border/50 text-muted-foreground">
                                             {tag}
                                         </span>

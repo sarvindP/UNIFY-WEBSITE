@@ -1,5 +1,5 @@
 import { useRef, useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Cursor from './components/Cursor';
@@ -11,6 +11,14 @@ import Process from './pages/Process';
 import Work from './pages/Work';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import Terms from './pages/Terms';
+import Privacy from './pages/Privacy';
+
+// Admin Imports
+import Login from './pages/admin/Login';
+import Dashboard from './pages/admin/Dashboard';
+import ProtectedRoute from './components/admin/ProtectedRoute';
+import { AuthProvider } from './context/AuthContext';
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -19,6 +27,9 @@ import Lenis from 'lenis';
 gsap.registerPlugin(ScrollTrigger);
 
 function App() {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin');
+
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
@@ -41,24 +52,36 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background/80 text-foreground overflow-x-hidden font-sans antialiased selection:bg-primary/20 relative">
-      <BackgroundElements />
-      <Cursor />
-      <div className="relative z-10">
-        <Navbar />
-        <main>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/process" element={<Process />} />
-            <Route path="/work" element={<Work />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-        </main>
-        <Footer />
+    <AuthProvider>
+      <div className="min-h-screen bg-background/80 text-foreground overflow-x-hidden font-sans antialiased selection:bg-primary/20 relative">
+        {!isAdminRoute && <BackgroundElements />}
+        <Cursor />
+        <div className="relative z-10">
+          {!isAdminRoute && <Navbar />}
+          <main>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/process" element={<Process />} />
+              <Route path="/work" element={<Work />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/terms" element={<Terms />} />
+              <Route path="/privacy" element={<Privacy />} />
+
+              {/* Admin Routes */}
+              <Route path="/admin/login" element={<Login />} />
+              <Route path="/admin/dashboard" element={
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>
+              } />
+            </Routes>
+          </main>
+          {!isAdminRoute && <Footer />}
+        </div>
       </div>
-    </div>
+    </AuthProvider>
   );
 }
 

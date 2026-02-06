@@ -6,15 +6,11 @@ const Footer = () => {
         { name: "WORK", path: "/work" },
         { name: "ABOUT", path: "/about" },
         { name: "SERVICES", path: "/services" },
-        { name: "CAREERS", path: "/contact" }, // Mapping careers to contact for now
         { name: "CONTACT", path: "/contact" },
     ];
 
     const socials = [
-        { name: "INSTAGRAM", url: "https://instagram.com" },
-        { name: "LINKEDIN", url: "https://linkedin.com" },
-        { name: "TWITTER", url: "https://twitter.com" },
-        { name: "EMAIL", url: "mailto:hello@unify.agency" },
+        { name: "INSTAGRAM", url: "https://www.instagram.com/unify.agency/" },
     ];
 
     return (
@@ -40,8 +36,8 @@ const Footer = () => {
 
                         <div className="mt-20">
                             <p className="text-white/60 text-sm mb-1">New Business Enquiries:</p>
-                            <a href="mailto:hello@unify.agency" className="text-lg hover:text-white/80 transition-colors">
-                                hello@unify.agency
+                            <a href="mailto:hello@unifyagency.in" className="text-lg hover:text-white/80 transition-colors">
+                                hello@unifyagency.in
                             </a>
                         </div>
                     </div>
@@ -68,7 +64,7 @@ const Footer = () => {
                                 <a
                                     key={social.name}
                                     href={social.url}
-                                    target="_blank"
+                                    target={social.url.startsWith('mailto:') ? '_self' : '_blank'}
                                     rel="noopener noreferrer"
                                     className="text-sm font-medium tracking-wide flex items-center gap-1 hover:text-white/70 transition-colors cursor-pointer"
                                     data-cursor-text="Visit"
@@ -81,35 +77,21 @@ const Footer = () => {
                 </div>
 
                 {/* Bottom Section: Giant Typography & Legal */}
-                <div className="flex flex-col md:flex-row justify-between items-end border-t border-white/10 pt-8">
+                <div className="flex flex-col md:flex-col  items-center border-t border-white/10 pt-8">
                     {/* Legal Mobile */}
-                    <div className="flex md:hidden justify-between w-full mb-8 text-xs text-white/50">
-                        <p>Bangalore, India</p>
-                        <div className="flex gap-4">
-                            <Link to="/terms">Terms & Conditions</Link>
-                            <Link to="/privacy">Privacy Policy</Link>
-                        </div>
-                    </div>
-
-                    {/* Massive Logo */}
                     <div className="w-full">
                         <img src={text} alt="Unify" className="w-full h-auto object-cover opacity-90" />
                     </div>
-
-                    {/* Legal Desktop */}
-                    <div className="hidden md:flex justify-between w-full absolute bottom-8 left-0 px-6 container mx-auto max-w-7xl pointer-events-none">
-                        <div className="flex gap-32 pointer-events-auto">
-                            <div className="text-xs text-white/60">
-                                <p className="font-semibold text-white mb-1">Bangalore</p>
-                                <p>India, Asia</p>
-                            </div>
-                        </div>
-
-                        <div className="flex gap-12 text-xs text-white/60 pointer-events-auto text-center">
+                    <div className="flex justify-between w-full mb-8 text-xs text-white/50 mt-10">
+                        <p>Kerala, India</p>
+                        <div className="flex gap-4">
                             <Link to="/terms" className="hover:text-white">Terms & Conditions</Link>
                             <Link to="/privacy" className="hover:text-white">Privacy Policy</Link>
                         </div>
                     </div>
+
+                    {/* Massive Logo */}
+
                 </div>
             </div>
         </footer>

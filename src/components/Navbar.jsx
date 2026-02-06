@@ -6,6 +6,7 @@ import { Menu } from 'lucide-react';
 import { Button } from './ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from './ui/sheet';
 import * as VisuallyHidden from '@radix-ui/react-visually-hidden';
+import logo from '../assets/logos/variation4c.png';
 
 const Navbar = () => {
     const location = useLocation();
@@ -45,8 +46,8 @@ const Navbar = () => {
             <div className="container mx-auto px-6 h-20 flex items-center justify-between">
                 {/* Logo */}
                 {/* Logo */}
-                <Link to="/" className={`text-2xl font-bold tracking-tighter ${isScrolled ? 'text-foreground' : 'text-black'}`}>
-                    UNIFY<span className="text-primary">.</span>
+                <Link to="/" className="flex items-center">
+                    <img src={logo} alt="UNIFY" className={`h-10 md:h-12 w-auto object-contain transition-all duration-300 ${isScrolled ? '' : 'brightness-0 invert'}`} />
                 </Link>
 
                 {/* Desktop Nav */}
@@ -71,8 +72,8 @@ const Navbar = () => {
                 <div className="md:hidden">
                     <Sheet open={isMobileOpen} onOpenChange={setIsMobileOpen}>
                         <SheetTrigger asChild>
-                            <Button variant="ghost" size="icon" className={isScrolled ? 'text-foreground' : 'text-white'}>
-                                <Menu className="h-6 w-6" />
+                            <Button variant="ghost" size="icon" className="text-black hover:text-black/80">
+                                <Menu className="h-6 w-6 text-black" />
                             </Button>
                         </SheetTrigger>
                         <SheetContent side="right" className="bg-background border-l border-border w-[300px] flex flex-col justify-center">

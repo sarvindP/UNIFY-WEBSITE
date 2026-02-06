@@ -1,7 +1,8 @@
 import sarvindImg from '../assets/photos/sarvind.jpg';
 import ghanashyamImg from '../assets/photos/genazzam.jpg';
 
-const TeamCard = ({ image, name, role, description, link }) => {
+
+const TeamCard = ({ image, name, role, link }) => {
     return (
         <a
             href={link}
@@ -22,10 +23,7 @@ const TeamCard = ({ image, name, role, description, link }) => {
             {/* Content */}
             <div className="absolute bottom-0 left-0 w-full p-8 text-white">
                 <h3 className="text-3xl font-bold mb-1">{name}</h3>
-                <p className="text-lg font-medium opacity-90 mb-4">{role}</p>
-                <p className="text-sm leading-relaxed opacity-80 max-w-sm">
-                    {description}
-                </p>
+                <p className="text-lg font-medium opacity-90">{role}</p>
             </div>
         </a>
     );
@@ -35,15 +33,13 @@ export default function Team() {
     const team = [
         {
             name: "Sarvind Up",
-            role: "Design & Technology",
-            description: "Visionary technologist merging aesthetic purity with code. Leading the digital direction of Unify.",
+            role: "Founder of UNIFY AGENCY",
             image: sarvindImg,
             link: "https://www.instagram.com/ssarvind.dev/"
         },
         {
             name: "Ghanashyam",
-            role: "Sales & Growth",
-            description: "Strategist focused on scaling brands and building lasting partnerships. Driving the growth engine of Unify.",
+            role: "Co-founder of UNIFY AGENCY",
             image: ghanashyamImg,
             link: "https://www.instagram.com/ganazaam/"
         }
@@ -51,7 +47,6 @@ export default function Team() {
 
     return (
         <section className="py-20 px-6 container mx-auto text-foreground">
-
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
                 {team.map((member, index) => (
                     <TeamCard key={index} {...member} />

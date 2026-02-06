@@ -16,7 +16,7 @@ const Founders = () => {
                     <div className="relative z-10">
                         <img src={sarvindImg} alt="" />
                         <h3 className="text-3xl font-bold text-white mb-1">Sarvind Up</h3>
-                        <p className="text-white/80 font-medium mb-4">Design & Technology</p>
+                        <p className="text-white/80 font-medium mb-4">Founder of UNIFY AGENCY</p>
                         <p className="text-white/80 text-sm leading-relaxed max-w-sm">
                             Visionary technologist merging aesthetic purity with code. Leading the digital direction of Unify.
                         </p>
@@ -29,7 +29,7 @@ const Founders = () => {
                     <div className="relative z-10">
                         <img src={ghanashyamImg} alt="" />
                         <h3 className="text-3xl font-bold text-white mb-1">Ghanashyam</h3>
-                        <p className="text-white/80 font-medium mb-4">Sales & Growth</p>
+                        <p className="text-white/80 font-medium mb-4">Co-founder of unify agency</p>
                         <p className="text-white/80 text-sm leading-relaxed max-w-sm">
                             Strategist focused on scaling brands and building lasting partnerships. Driving the growth engine of Unify.
                         </p>

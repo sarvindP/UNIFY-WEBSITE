@@ -12,13 +12,13 @@ const CallToAction = () => {
 
     useGSAP(() => {
         gsap.fromTo(textRef.current,
-            { x: '100%' },
+            { x: '0%' },
             {
-                x: '-100%',
+                x: '40%',
                 scrollTrigger: {
                     trigger: containerRef.current,
                     start: "top bottom",
-                    end: "bottom top",
+                    end: "bottom center",
                     scrub: 1,
                 }
             }
@@ -30,7 +30,7 @@ const CallToAction = () => {
             <div className="absolute inset-x-0 -translate-y-1/2 top-1/2 pointer-events-none select-none whitespace-nowrap">
                 <h2
                     ref={textRef}
-                    className="text-[20vw] leading-none font-bold text-black tracking-tighter uppercase"
+                    className="text-[10vw] leading-none font-bold text-black tracking-tighter uppercase"
                 >
                     Ready to Unify?
                 </h2>

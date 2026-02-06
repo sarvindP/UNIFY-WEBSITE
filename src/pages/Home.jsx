@@ -6,10 +6,10 @@ import ServicesOverview from '../sections/ServicesOverview';
 import ProcessTeaser from '../sections/ProcessTeaser';
 import FeaturedWork from '../sections/FeaturedWork';
 import BrandEssence from '../sections/BrandEssence';
-import Values from '../sections/Values';
+
 import Team from '../sections/Team';
 import FAQ from '../sections/FAQ';
-import CallToAction from '../sections/CallToAction';
+import Testimonials from '../sections/Testimonials';
 
 const Home = () => {
     return (
@@ -22,10 +22,9 @@ const Home = () => {
             <ProcessTeaser />
             <FeaturedWork />
             <BrandEssence />
-            <Values />
+            <Testimonials />
             <Team />
             <FAQ />
-            <CallToAction />
         </>
     );
 };

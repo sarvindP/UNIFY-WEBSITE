@@ -3,7 +3,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Target, Lightbulb, Users } from 'lucide-react';
-import Team from '../sections/Team';
+import AboutTeam from '../sections/AboutTeam';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -128,8 +128,8 @@ const About = () => {
                 </div>
             </div>
 
-            {/* Team Section (Existing) */}
-            <Team />
+            {/* Team Section (New Design) */}
+            <AboutTeam />
 
         </div>
     );

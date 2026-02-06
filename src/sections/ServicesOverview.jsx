@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Palette, Code, Megaphone, Camera, PenTool, Search } from 'lucide-react';
+import bgbox from '@/assets/bg/bgbox.png';
 
 const services = [
     { title: "Branding & Design", description: "Identity, Logos, Guidelines", icon: Palette },
@@ -52,8 +53,12 @@ const ServicesOverview = () => {
                     <div key={index} ref={addToRefs}>
                         <Card className="h-full bg-card border-border hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 group cursor-pointer hover:-translate-y-1">
                             <CardHeader>
-                                <div className="mb-4 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors duration-300">
-                                    <service.icon className="w-6 h-6 text-primary group-hover:text-white transition-colors duration-300" />
+                                <div className="mb-4 w-12 h-12 rounded-lg flex items-center justify-center group-hover:text-white transition-colors duration-300 relative overflow-hidden">
+                                    <div
+                                        className="absolute inset-0 bg-cover bg-center transition-opacity duration-300"
+                                        style={{ backgroundImage: `url(${bgbox})` }}
+                                    />
+                                    <service.icon className="w-6 h-6 text-white group-hover:text-white transition-colors duration-300 relative z-10" />
                                 </div>
                                 <CardTitle className="text-card-foreground text-xl group-hover:text-primary transition-colors">{service.title}</CardTitle>
                             </CardHeader>
