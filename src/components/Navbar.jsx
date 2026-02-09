@@ -30,6 +30,7 @@ const Navbar = () => {
 
 
     const navLinks = [
+        { name: 'Home', path: '/' },
         { name: 'Services', path: '/services' },
         { name: 'Process', path: '/process' },
         { name: 'Work', path: '/work' },
@@ -41,13 +42,13 @@ const Navbar = () => {
     return (
         <header
             ref={navRef}
-            className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ease-in-out ${isScrolled ? 'bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100 py-0' : 'bg-transparent py-2'}`}
+            className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ease-in-out bg-white ${isScrolled ? ' backdrop-blur-md shadow-sm border-b border-gray-100 py-0' : 'bg-transparent py-2'}`}
         >
             <div className="container mx-auto px-6 h-20 flex items-center justify-between">
                 {/* Logo */}
                 {/* Logo */}
                 <Link to="/" className="flex items-center">
-                    <img src={logo} alt="UNIFY" className={`h-10 md:h-12 w-auto object-contain transition-all duration-300 ${isScrolled ? '' : 'brightness-0 invert'}`} />
+                    <img src={logo} alt="UNIFY" className={`h-10 md:h-12 w-auto object-contain transition-all duration-300 ${isScrolled ? '' : ''}`} />
                 </Link>
 
                 {/* Desktop Nav */}

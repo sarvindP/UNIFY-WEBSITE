@@ -2,16 +2,19 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, Loader2 } from 'lucide-react';
+import { ArrowUpRight, Loader2, Play } from 'lucide-react';
+import SEO from '../components/SEO';
+import VideoModal from '../components/VideoModal';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const categories = ["All", "Branding", "Web Development", "UI/UX", "Marketing"];
+const categories = ["All", "Branding", "Video Production", "Web Development", "UI/UX", "Marketing"];
 
 const Work = () => {
     const containerRef = useRef(null);
     const [filter, setFilter] = useState("All");
     const [projects, setProjects] = useState([]);
+    const [videoModal, setVideoModal] = useState({ isOpen: false, url: '' });
     const [filteredProjects, setFilteredProjects] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -82,6 +85,11 @@ const Work = () => {
 
     return (
         <div ref={containerRef} className="min-h-screen bg-transparent pt-32 pb-20">
+            <SEO
+                title="Our Work"
+                description="Browse our portfolio of digital projects including branding, web development, and design solutions for clients in Nadapuram, Kozhikode, and globally."
+                keywords="Web Development Portfolio, Branding Projects Kerala, Digital Agency Work, UI/UX Case Studies Nadapuram"
+            />
             <div className="container mx-auto px-6">
 
                 {/* Header */}
@@ -113,9 +121,23 @@ const Work = () => {
                         <div
                             key={project.id}
                             className="project-card group cursor-pointer"
+                            onClick={() => {
+                                if (project.video) {
+                                    setVideoModal({ isOpen: true, url: project.video });
+                                } else if (project.projectUrl) {
+                                    window.open(project.projectUrl, '_blank', 'noopener,noreferrer');
+                                }
+                            }}
                         >
                             {/* Image Container */}
                             <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden mb-6">
+                                {project.video && (
+                                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center text-primary shadow-xl scale-90 group-hover:scale-100 transition-transform">
+                                            <Play size={32} fill="currentColor" />
+                                        </div>
+                                    </div>
+                                )}
                                 <img
                                     src={project.image}
                                     alt={project.title}
@@ -130,23 +152,14 @@ const Work = () => {
                             </div>
 
                             {/* Info */}
-                            <div className="flex justify-between items-start">
-                                <div>
-                                    <h3
-                                        className="text-2xl font-bold mb-2 group-hover:text-primary transition-colors duration-300"
-                                        data-cursor-text="View Case"
-                                    >
-                                        {project.title}
-                                    </h3>
-                                    <p className="text-muted-foreground">{project.category}</p>
-                                </div>
-                                <div className="flex gap-2">
-                                    {project.tags && project.tags.map(tag => (
-                                        <span key={tag} className="text-xs px-3 py-1 rounded-full border border-border/50 text-muted-foreground">
-                                            {tag}
-                                        </span>
-                                    ))}
-                                </div>
+                            <div className="flex flex-col gap-1">
+                                <h3
+                                    className="text-2xl font-bold group-hover:text-primary transition-colors duration-300"
+                                    data-cursor-text="View Case"
+                                >
+                                    {project.title}
+                                </h3>
+                                <p className="text-sm text-muted-foreground">{project.category}</p>
                             </div>
                         </div>
                     ))}
@@ -158,6 +171,11 @@ const Work = () => {
                     </div>
                 )}
 
+                <VideoModal
+                    isOpen={videoModal.isOpen}
+                    onClose={() => setVideoModal({ ...videoModal, isOpen: false })}
+                    videoUrl={videoModal.url}
+                />
             </div>
         </div>
     );

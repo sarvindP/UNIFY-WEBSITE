@@ -3,6 +3,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Search, Compass, PenTool, Code, Rocket, ArrowDown } from 'lucide-react';
+import SEO from '../components/SEO';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -109,6 +110,11 @@ const Process = () => {
 
     return (
         <div ref={containerRef} className="min-h-screen bg-transparent pt-32 pb-20 relative">
+            <SEO
+                title="Our Process"
+                description="Discover how we transform ideas into digital reality through our systematic approach: Discovery, Strategy, Design, Development, and Launch."
+                keywords="Web Development Process, Digital Agency Workflow, Design Strategy Nadapuram, Product Development Kerala"
+            />
 
             {/* Header */}
             <div className="container mx-auto px-6 text-center mb-24">

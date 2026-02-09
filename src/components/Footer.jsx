@@ -83,7 +83,7 @@ const Footer = () => {
                         <img src={text} alt="Unify" className="w-full h-auto object-cover opacity-90" />
                     </div>
                     <div className="flex justify-between w-full mb-8 text-xs text-white/50 mt-10">
-                        <p>Kerala, India</p>
+                        <p>Nadapuram, Kozhikode, Kerala, India</p>
                         <div className="flex gap-4">
                             <Link to="/terms" className="hover:text-white">Terms & Conditions</Link>
                             <Link to="/privacy" className="hover:text-white">Privacy Policy</Link>

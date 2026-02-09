@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
+import SEO from '../components/SEO';
 
 const Terms = () => {
     const containerRef = useRef(null);
@@ -17,6 +18,10 @@ const Terms = () => {
 
     return (
         <div ref={containerRef} className="min-h-screen bg-transparent pt-32 pb-20">
+            <SEO
+                title="Terms & Conditions"
+                description="Read the terms and conditions for using Unify Agency's digital services and website."
+            />
             <div className="container mx-auto px-6 max-w-4xl">
                 <header className="legal-content mb-16 text-center">
                     <h1 className="text-5xl md:text-7xl font-bold mb-6 tracking-tighter">

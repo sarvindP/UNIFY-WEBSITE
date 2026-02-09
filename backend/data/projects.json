@@ -1,1 +1,104 @@
-[]
+[
+  {
+    "id": "1770630424976",
+    "title": "“Where Every Sip Feels Like Home” – Tea Pot Ambience Reel",
+    "category": "Marketing",
+    "projectUrl": "",
+    "image": "http://localhost:5001/uploads/1770630424935-946895632.jpg",
+    "video": "http://localhost:5001/uploads/1770630424950-459950192.mp4",
+    "createdAt": "2026-02-09T09:47:04.976Z"
+  },
+  {
+    "id": "1770630181413",
+    "title": "“Taste That Brings Us Together” – Waffle Lab Brand Video",
+    "category": "Video Production",
+    "projectUrl": "",
+    "image": "http://localhost:5001/uploads/1770630179719-111118550.jpg",
+    "video": "http://localhost:5001/uploads/1770630179723-956842661.mp4",
+    "createdAt": "2026-02-09T09:43:01.413Z"
+  },
+  {
+    "id": "1770630064363",
+    "title": "“Crisp in Motion” – Krispi Fried Chicken Video Campaign",
+    "category": "Video Production",
+    "projectUrl": "",
+    "image": "http://localhost:5001/uploads/1770630063611-834915704.jpg",
+    "video": "http://localhost:5001/uploads/1770630063619-970125919.mp4",
+    "createdAt": "2026-02-09T09:41:04.364Z"
+  },
+  {
+    "id": "1770626666438",
+    "title": "“Oru Crispi Wrap” – Curiosity-Driven Product Launch Campaign",
+    "category": "Marketing",
+    "projectUrl": "https://www.instagram.com/krispifriedchicken.nadapuram/",
+    "image": "http://localhost:5001/uploads/1770626666414-726478784.png",
+    "createdAt": "2026-02-09T08:44:26.438Z"
+  },
+  {
+    "id": "1770626620941",
+    "title": "“Not Just Crispy” – Human-Centric Product Campaign for Krispi Fried Chicken",
+    "category": "Marketing",
+    "projectUrl": "https://www.instagram.com/p/DTy8IvKEliD/",
+    "image": "http://localhost:5001/uploads/1770626620854-521297799.png",
+    "createdAt": "2026-02-09T08:43:40.941Z"
+  },
+  {
+    "id": "1770626541287",
+    "title": "“Oru Chaya, Oru Snehabandham” – Emotional Evening Chai Campaign",
+    "category": "Marketing",
+    "projectUrl": "https://www.instagram.com/p/DUX7ldQkubl/?img_index=1",
+    "image": "http://localhost:5001/uploads/1770626541273-280407825.png",
+    "createdAt": "2026-02-09T08:42:21.287Z"
+  },
+  {
+    "id": "1770626497170",
+    "title": "“Parachute Chai” – Conceptual Local Marketing Campaign for Tea Pot",
+    "category": "Marketing",
+    "projectUrl": "https://www.instagram.com/p/DT_4iyND2Vo/",
+    "image": "http://localhost:5001/uploads/1770626497110-142143809.png",
+    "createdAt": "2026-02-09T08:41:37.170Z"
+  },
+  {
+    "id": "1770626436466",
+    "title": "“Unexpected Cravings” – Surreal Food Marketing Creative",
+    "category": "Marketing",
+    "projectUrl": "https://www.instagram.com/p/DUBPye3E3iI/?img_index=1",
+    "image": "http://localhost:5001/uploads/1770626436410-753213539.png",
+    "createdAt": "2026-02-09T08:40:36.466Z"
+  },
+  {
+    "id": "1770626390715",
+    "title": "“Sweet Freedom” – Republic Day Campaign for Waffle Lab",
+    "category": "Marketing",
+    "projectUrl": "https://www.instagram.com/p/DT9iLf7E1dq/",
+    "image": "http://localhost:5001/uploads/1770626390636-222593124.png",
+    "createdAt": "2026-02-09T08:39:50.715Z"
+  },
+  {
+    "id": "1770626350681",
+    "title": "“Drip Game Strong” – Strawberry Cream Cheese Waffle Campaign",
+    "category": "Marketing",
+    "projectUrl": "https://www.instagram.com/waffle.lab.nadapuram/",
+    "image": "http://localhost:5001/uploads/1770626350659-764602941.png",
+    "createdAt": "2026-02-09T08:39:10.681Z"
+  },
+  {
+    "id": "1770626330824",
+    "title": "“Cheriya Superhero” – Brand Mascot Campaign for Waffle Lab",
+    "category": "Marketing",
+    "projectUrl": "https://www.instagram.com/p/DTuKe4Lk2mS/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    "image": "http://localhost:5001/uploads/1770626330800-800076772.png",
+    "createdAt": "2026-02-09T08:38:50.824Z"
+  },
+  {
+    "id": "1770625403347",
+    "title": "Generations of Taste” – Waffle Lab Emotional Brand Campaign",
+    "category": "Marketing",
+    "projectUrl": "https://www.instagram.com/p/DUV4RLtkxJr/",
+    "tags": [
+      "Social Media"
+    ],
+    "image": "http://localhost:5001/uploads/1770625403317-304302457.png",
+    "createdAt": "2026-02-09T08:23:23.347Z"
+  }
+]

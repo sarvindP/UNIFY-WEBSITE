@@ -6,8 +6,22 @@ const Cursor = () => {
     const cursorRef = useRef(null);
     const [cursorText, setCursorText] = useState("");
     const [isVisible, setIsVisible] = useState(false);
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const checkMobile = () => {
+            const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+            const isTouchPointer = window.matchMedia("(pointer: coarse)").matches;
+            setIsMobile(hasTouch || isTouchPointer);
+        };
+
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
 
     useGSAP(() => {
+        if (isMobile) return;
         const cursor = cursorRef.current;
         const xTo = gsap.quickTo(cursor, "x", { duration: 0.1, ease: "power3" });
         const yTo = gsap.quickTo(cursor, "y", { duration: 0.1, ease: "power3" });
@@ -44,7 +58,9 @@ const Cursor = () => {
             document.removeEventListener('mouseover', onMouseOver);
             document.removeEventListener('mouseout', onMouseOut);
         };
-    }, []);
+    }, [isMobile]);
+
+    if (isMobile) return null;
 
     return (
         <div

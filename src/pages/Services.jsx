@@ -3,6 +3,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown } from 'lucide-react';
+import SEO from '../components/SEO';
 
 import brandingImg from '../assets/services/branding.png';
 import webImg from '../assets/services/web_development.png';
@@ -99,6 +100,11 @@ const Services = () => {
 
     return (
         <div className="bg-background min-h-screen text-foreground selection:bg-primary/30">
+            <SEO
+                title="Our Expertise"
+                description="Explore our range of digital services including Branding, Web Development, UI/UX Design, and Digital Marketing tailored for businesses in Nadapuram and beyond."
+                keywords="Web Development Nadapuram, UI/UX Design Kozhikode, Branding Services Kerala, Digital Strategy Nadapuram"
+            />
             {/* Hero Section */}
             <section className="h-[70vh] flex flex-col justify-center items-center px-6 relative">
                 <h1 className="service-hero-text text-6xl md:text-9xl font-bold tracking-tighter mb-6 text-center">

@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Target, Lightbulb, Users } from 'lucide-react';
 import AboutTeam from '../sections/AboutTeam';
+import SEO from '../components/SEO';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,6 +48,11 @@ const About = () => {
 
     return (
         <div ref={containerRef} className="min-h-screen bg-transparent pt-32 pb-0">
+            <SEO
+                title="About Us"
+                description="Learn about Unify Agency, a collective of designers and developers in Nadapuram committed to bridging the gap between creative vision and technical reality."
+                keywords="About Unify Agency, Digital Agency Kerala, Design Collective Nadapuram, Coding with Soul, Nadapuram Agency Story"
+            />
 
             {/* Hero Section */}
             <div className="container mx-auto px-6 mb-32 text-center">

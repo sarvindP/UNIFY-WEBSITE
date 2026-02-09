@@ -10,4 +10,13 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  server: {
+    allowedHosts: [
+      'unifyagency.in',
+      'localhost',
+      '127.0.0.1'
+    ],
+    host: '0.0.0.0',  // Important for Docker
+    port: 5173
+  }
 })

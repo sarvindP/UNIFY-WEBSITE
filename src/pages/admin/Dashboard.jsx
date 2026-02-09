@@ -20,8 +20,9 @@ const Dashboard = () => {
     const [projectForm, setProjectForm] = useState({
         title: '',
         category: '',
-        tags: '',
-        imageFile: null
+        projectUrl: '',
+        imageFile: null,
+        videoFile: null
     });
 
     // --- Testimonials State ---
@@ -37,7 +38,7 @@ const Dashboard = () => {
         avatarFile: null
     });
 
-    const categories = ["Branding", "Web Development", "UI/UX", "Marketing"];
+    const categories = ["Branding", "Video Production", "Web Development", "UI/UX", "Marketing"];
     const testimonialTypes = ["small", "wide", "large"];
     const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 
@@ -91,18 +92,25 @@ const Dashboard = () => {
             const formData = new FormData();
             formData.append('title', projectForm.title);
             formData.append('category', projectForm.category);
-            formData.append('tags', projectForm.tags);
+            formData.append('projectUrl', projectForm.projectUrl);
             formData.append('image', projectForm.imageFile);
+            if (projectForm.videoFile) {
+                formData.append('video', projectForm.videoFile);
+            }
 
             const response = await fetch(`${API_BASE_URL}/api/projects`, {
                 method: 'POST',
                 body: formData,
             });
 
-            if (!response.ok) throw new Error('Failed to upload project');
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.error || 'Failed to upload project');
+            }
 
-            setProjectForm({ title: '', category: '', tags: '', imageFile: null });
-            document.getElementById('project-image').value = '';
+            setProjectForm({ title: '', category: '', projectUrl: '', imageFile: null, videoFile: null });
+            if (document.getElementById('project-image')) document.getElementById('project-image').value = '';
+            if (document.getElementById('project-video')) document.getElementById('project-video').value = '';
             fetchProjects();
         } catch (error) {
             alert("Error adding project: " + error.message);
@@ -241,12 +249,16 @@ const Dashboard = () => {
                                             </Select>
                                         </div>
                                         <div className="space-y-2">
-                                            <Label>Tags</Label>
-                                            <Input value={projectForm.tags} onChange={e => setProjectForm({ ...projectForm, tags: e.target.value })} placeholder="Tag1, Tag2..." />
+                                            <Label>Project Link (Social Media, etc.)</Label>
+                                            <Input value={projectForm.projectUrl} onChange={e => setProjectForm({ ...projectForm, projectUrl: e.target.value })} placeholder="https://..." />
                                         </div>
                                         <div className="space-y-2">
-                                            <Label>Image</Label>
+                                            <Label>Thumbnail Image</Label>
                                             <Input id="project-image" type="file" onChange={e => setProjectForm({ ...projectForm, imageFile: e.target.files[0] })} />
+                                        </div>
+                                        <div className="space-y-2">
+                                            <Label>Video File (Optional)</Label>
+                                            <Input id="project-video" type="file" accept="video/*" onChange={e => setProjectForm({ ...projectForm, videoFile: e.target.files[0] })} />
                                         </div>
                                         <Button disabled={uploading} className="w-full mt-4 h-12 rounded-xl">
                                             {uploading ? <Loader2 className="animate-spin" /> : "Add Project"}

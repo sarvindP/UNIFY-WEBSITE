@@ -48,7 +48,11 @@ const storage = multer.diskStorage({
     }
 });
 
-const upload = multer({ storage: storage });
+const upload = multer({ storage: storage }).fields([
+    { name: 'image', maxCount: 1 },
+    { name: 'video', maxCount: 1 },
+    { name: 'avatar', maxCount: 1 }
+]);
 
 // Routes
 
@@ -78,37 +82,44 @@ app.get('/api/projects', (req, res) => {
     });
 });
 
-// Add New Project (with Image Upload)
-app.post('/api/projects', upload.single('image'), (req, res) => {
-    const { title, category, tags } = req.body;
-
-    if (!req.file) {
-        return res.status(400).json({ error: 'Image is required' });
-    }
-
-    const newProject = {
-        id: Date.now().toString(),
-        title,
-        category,
-        tags: tags ? tags.split(',').map(tag => tag.trim()).filter(t => t) : [],
-        // Construct URL for the uploaded image
-        image: `http://localhost:${PORT}/uploads/${req.file.filename}`,
-        createdAt: new Date().toISOString()
-    };
-
-    fs.readFile(DATA_FILE, 'utf8', (err, data) => {
+// Add New Project (with Image and optional Video)
+app.post('/api/projects', (req, res) => {
+    upload(req, res, (err) => {
         if (err) {
-            return res.status(500).json({ error: 'Failed to read data' });
+            return res.status(400).json({ error: err.message });
         }
 
-        const projects = JSON.parse(data || '[]');
-        projects.unshift(newProject); // Add to beginning
+        const { title, category, projectUrl } = req.body;
+        const files = req.files || {};
 
-        fs.writeFile(DATA_FILE, JSON.stringify(projects, null, 2), (err) => {
+        if (!files.image || !files.image[0]) {
+            return res.status(400).json({ error: 'Image is required' });
+        }
+
+        const newProject = {
+            id: Date.now().toString(),
+            title,
+            category,
+            projectUrl: projectUrl || '',
+            image: `http://localhost:${PORT}/uploads/${files.image[0].filename}`,
+            video: files.video ? `http://localhost:${PORT}/uploads/${files.video[0].filename}` : null,
+            createdAt: new Date().toISOString()
+        };
+
+        fs.readFile(DATA_FILE, 'utf8', (err, data) => {
             if (err) {
-                return res.status(500).json({ error: 'Failed to save data' });
+                return res.status(500).json({ error: 'Failed to read data' });
             }
-            res.status(201).json(newProject);
+
+            const projects = JSON.parse(data || '[]');
+            projects.unshift(newProject);
+
+            fs.writeFile(DATA_FILE, JSON.stringify(projects, null, 2), (err) => {
+                if (err) {
+                    return res.status(500).json({ error: 'Failed to save data' });
+                }
+                res.status(201).json(newProject);
+            });
         });
     });
 });
@@ -131,9 +142,16 @@ app.delete('/api/projects/:id', (req, res) => {
 
         projects = projects.filter(p => p.id !== id);
 
-        // Delete the file associated with the project
+        // Delete the files associated with the project
         if (projectToDelete.image && projectToDelete.image.includes('/uploads/')) {
             const filename = projectToDelete.image.split('/uploads/')[1];
+            const filePath = path.join(__dirname, 'uploads', filename);
+            if (fs.existsSync(filePath)) {
+                fs.unlinkSync(filePath);
+            }
+        }
+        if (projectToDelete.video && projectToDelete.video.includes('/uploads/')) {
+            const filename = projectToDelete.video.split('/uploads/')[1];
             const filePath = path.join(__dirname, 'uploads', filename);
             if (fs.existsSync(filePath)) {
                 fs.unlinkSync(filePath);
@@ -163,37 +181,42 @@ app.get('/api/testimonials', (req, res) => {
 });
 
 // Add New Testimonial
-app.post('/api/testimonials', upload.single('avatar'), (req, res) => {
-    const { name, role, quote, metric, metricGoal, type, dark } = req.body;
+app.post('/api/testimonials', (req, res) => {
+    upload(req, res, (err) => {
+        if (err) return res.status(400).json({ error: err.message });
 
-    const newTestimonial = {
-        id: Date.now().toString(),
-        type: type || 'small',
-        metric: metric || '',
-        metricGoal: metricGoal || '',
-        quote,
-        author: {
-            name,
-            role,
-            avatar: req.file ? `http://localhost:${PORT}/uploads/${req.file.filename}` : `https://api.dicebear.com/7.x/avataaars/svg?seed=${name}`,
-        },
-        dark: dark === 'true',
-        createdAt: new Date().toISOString()
-    };
+        const { name, role, quote, metric, metricGoal, type, dark } = req.body;
+        const files = req.files || {};
 
-    fs.readFile(TESTIMONIALS_FILE, 'utf8', (err, data) => {
-        if (err) {
-            return res.status(500).json({ error: 'Failed to read data' });
-        }
+        const newTestimonial = {
+            id: Date.now().toString(),
+            type: type || 'small',
+            metric: metric || '',
+            metricGoal: metricGoal || '',
+            quote,
+            author: {
+                name,
+                role,
+                avatar: (files.avatar && files.avatar[0]) ? `http://localhost:${PORT}/uploads/${files.avatar[0].filename}` : `https://api.dicebear.com/7.x/avataaars/svg?seed=${name}`,
+            },
+            dark: dark === 'true',
+            createdAt: new Date().toISOString()
+        };
 
-        const testimonials = JSON.parse(data || '[]');
-        testimonials.unshift(newTestimonial);
-
-        fs.writeFile(TESTIMONIALS_FILE, JSON.stringify(testimonials, null, 2), (err) => {
+        fs.readFile(TESTIMONIALS_FILE, 'utf8', (err, data) => {
             if (err) {
-                return res.status(500).json({ error: 'Failed to save data' });
+                return res.status(500).json({ error: 'Failed to read data' });
             }
-            res.status(201).json(newTestimonial);
+
+            const testimonials = JSON.parse(data || '[]');
+            testimonials.unshift(newTestimonial);
+
+            fs.writeFile(TESTIMONIALS_FILE, JSON.stringify(testimonials, null, 2), (err) => {
+                if (err) {
+                    return res.status(500).json({ error: 'Failed to save data' });
+                }
+                res.status(201).json(newTestimonial);
+            });
         });
     });
 });

@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { Mail, Phone, MapPin, Instagram, Linkedin, Twitter, ArrowRight, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import SEO from '../components/SEO';
 
 const Contact = () => {
     const containerRef = useRef(null);
@@ -56,7 +57,7 @@ const Contact = () => {
         try {
             const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
 
-            if (!accessKey || accessKey === 'YOUR_ACCESS_KEY_HERE') {
+            if (!accessKey || accessKey === '6fce00a6-4ee7-4bc1-930d-816176cee69b') {
                 throw new Error('Web3Forms Access Key is missing. Please add it to your .env file.');
             }
 
@@ -97,6 +98,11 @@ const Contact = () => {
 
     return (
         <div ref={containerRef} className="min-h-screen bg-transparent pt-32 pb-20 relative text-foreground">
+            <SEO
+                title="Contact Us"
+                description="Get in touch with Unify Agency in Nadapuram, Kozhikode. Let's start a project together and build something extraordinary."
+                keywords="Contact Digital Agency Nadapuram, Hire Web Designers Kerala, Branding Inquiry, Business Enquiries Nadapuram"
+            />
             <div className="container mx-auto px-6">
 
                 {/* Header */}
@@ -143,7 +149,8 @@ const Contact = () => {
                                 <div>
                                     <h3 className="text-xl font-bold mb-1 font-heading">Office</h3>
                                     <p className="text-muted-foreground leading-relaxed">
-                                        Coming soon
+                                        Nadapuram, Kozhikode<br />
+                                        Kerala, India - 673504
                                     </p>
                                 </div>
                             </div>

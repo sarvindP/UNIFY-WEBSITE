@@ -10,10 +10,16 @@ import BrandEssence from '../sections/BrandEssence';
 import Team from '../sections/Team';
 import FAQ from '../sections/FAQ';
 import Testimonials from '../sections/Testimonials';
+import SEO from '../components/SEO';
 
 const Home = () => {
     return (
         <>
+            <SEO
+                title="Digital Growth Partners"
+                description="Unify Agency is a leading digital agency in Nadapuram, Kozhikode, specialized in premium branding, web design, and digital marketing strategies."
+                keywords="Branding Agency Nadapuram, Web Design Kozhikode, Digital Marketing Kerala, Unify Agency, Nadapuram Business Growth"
+            />
             <Hero />
             <Marquee />
             <Clients />
